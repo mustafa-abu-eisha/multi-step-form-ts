@@ -14,6 +14,7 @@ This is a solution to the [Multi-step form challenge on Frontend Mentor](https:/
   - [Continued development](#continued-development)
   - [Useful resources](#useful-resources)
 - [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
 ## Overview
 
@@ -33,22 +34,22 @@ Users should be able to:
 
 ### Screenshot
 
-|                                             Info Step                                              |                                              Plans Step                                              |
-| :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/info-step-screenshot.png" width="100%" alt="Info Step Screenshot" /> | <img src="./src/assets/images/plans-step-screenshot.png" width="100%" alt="Plans Step Screenshot" /> |
+|                                             Info Step                                             |                                             Plans Step                                              |
+| :-----------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/info-step-screenshot.png" width="100%" alt="Info Step Screenshot" /> | <img src="./docs/screenshots/plans-step-screenshot.png" width="100%" alt="Plans Step Screenshot" /> |
 
-|                                              Add-ons Step                                               |                                               Summary Step                                               |
-| :-----------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/addons-step-screenshot.png" width="100%" alt="Add-ons Step Screenshot" /> | <img src="./src/assets/images/summary-step-screenshot.png" width="100%" alt="Summary Step Screenshot" /> |
+|                                              Add-ons Step                                              |                                              Summary Step                                               |
+| :----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/addons-step-screenshot.png" width="100%" alt="Add-ons Step Screenshot" /> | <img src="./docs/screenshots/summary-step-screenshot.png" width="100%" alt="Summary Step Screenshot" /> |
 
-|                                                Submission Step                                                |
-| :-----------------------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/submission-step-screenshot.png" width="50%" alt="Submission Step Screenshot" /> |
+|                                               Submission Step                                                |
+| :----------------------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/submission-step-screenshot.png" width="50%" alt="Submission Step Screenshot" /> |
 
 ### Links
 
-- [Solution URL Here](https://github.com/mustafa-abu-eisha/multi-step-form-ts)
-- [Live Site URL Here](https://multi-step-form-ts-live.pages.dev/)
+- [GitHub Repository](https://github.com/mustafa-abu-eisha/multi-step-form-ts)
+- [Live Demo](https://multi-step-form-ts-live.pages.dev/)
 
 ## My process
 
@@ -60,10 +61,15 @@ Users should be able to:
 - [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - [Vite](https://vitejs.dev/) - Frontend build tool
+- [Cloudflare Pages](https://pages.cloudflare.com/) - Deployment and hosting
 
 ### What I learned
 
-Building this multi-step form with TypeScript and Tailwind CSS helped me structure complex form state cleanly, enforce strict types across steps and user selections, and handle field-level validation with clear error states.
+Building this multi-step form with TypeScript and Tailwind CSS reinforced structured form state modeling, step-by-step validation, and clean UI transitions:
+
+- **Typed multi-step state and billing models:** Using union types (such as `"monthly" | "yearly"`) and explicit interfaces for user info, selected plan, and add-ons kept data consistent across steps and the final summary.
+- **Step validation and navigation flow:** Validating required inputs, email formatting, and selection states before advancing—while allowing users to step backward or jump back from the summary—made the workflow predictable.
+- **Responsive layout with Tailwind CSS:** Adapting the step sidebar, form cards, and bottom navigation controls across mobile and desktop viewports kept spacing and interactive states consistent.
 
 ```tsx
 type BillingCycle = "monthly" | "yearly";
@@ -78,7 +84,13 @@ export interface PaymentInfoTypes {
 
 ### Continued development
 
-In future iterations, I plan to refine form accessibility (such as ARIA attributes and keyboard navigation between steps) and explore schema-based validation patterns for larger multi-step workflows.
+In future iterations, I plan to focus on:
+
+- Refining form accessibility (such as ARIA attributes, error announcements, and keyboard navigation between steps).
+
+- Exploring schema-based validation patterns for larger multi-step workflows.
+
+- Adding tests covering step transitions, validation error states, and monthly/yearly total calculations.
 
 ### Useful resources
 
